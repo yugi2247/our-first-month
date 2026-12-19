@@ -122,7 +122,7 @@
 <body>
 <canvas id="stars"></canvas>
 <canvas id="hearts"></canvas>
-<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+<audio id="bgm" loop preload="auto"></audio>
 <button id="mus" class="hidden" aria-label="music">🎵</button>
 
 <!-- Opening -->
@@ -298,6 +298,9 @@ addEventListener("touchmove",e=>{const t=e.touches[0];sparkle(t.clientX,t.client
 
 /* music (optional: put song.mp3 next to this file) */
 const bgm=$("bgm"), mus=$("mus");
+const SONGS=["song.mp3","song.mpeg","song.mpg","song.m4a","song.wav","song.ogg"]; let si=0;
+bgm.onerror=()=>{ si++; if(si<SONGS.length) bgm.src=SONGS[si]; };
+bgm.src=SONGS[0];
 bgm.addEventListener("canplay",()=>mus.classList.remove("hidden"),{once:true});
 mus.onclick=()=>{ if(bgm.paused){bgm.play();mus.textContent="🎵"}else{bgm.pause();mus.textContent="🔇"} };
 
